@@ -1,0 +1,22 @@
+stages:
+  - test
+django_tests:
+  stage: test
+  image: 'python:3.11'
+  script:
+    - echo Student ID 012413290
+    - python -m pip install --upgrade pip
+    - pip install django
+    - python manage.py test app1 -v 2
+selenium_tests:
+  stage: test
+  image: 'python:3.11'
+  allow_failure: true
+  before_script:
+    - apt-get update
+    - apt-get install -y chromium chromium-driver
+  script:
+    - echo Student ID 012413290
+    - python -m pip install --upgrade pip
+    - pip install pytest selenium
+    - pytest -vv registration/test_login.py registration/test_registration.py

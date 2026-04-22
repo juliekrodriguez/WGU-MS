@@ -1,0 +1,244 @@
+  Create a README file that includes the following:
+
+•   your name
+JULIE RODRIGUEZ
+•   your student ID
+
+•   Python version
+Python 3.9.5
+•   a description of each function written in parts C3 and C4
+ - inside the .py file is explained.
+•   the steps to run each of the functions in parts C3 and C4
+Open a terminal or command prompt.
+
+Navigate to the directory containing the Python files.
+
+Run the desired file using the Python interpreter (for example, python filename.py).
+
+Call the appropriate functions by sending requests or passing the required parameters, as documented in each file.
+
+Review the output or response returned by the application.
+**************************************************************************************************************
+UPDATED READ ME FOR REQUIREMENTS
+**************************************************************************************************************
+cart_service.py
+This file implements a Flask microservice that manages shopping cart operations using REST API endpoints.
+
+Function: get_cart()
+Pupose: Retrieves all items currently stored in the shopping cart.
+Inputs:None.
+Outputs:Returns a JSON object containing a list of cart items.
+Endpoint:GET /cart
+
+Function: add_to_cart()
+Purpose:Adds a new item and its quantity to the shopping cart.
+Inputs:JSON body with:item (string): name of the item
+quantity (integer): quantity of the item
+Outputs:Returns the added item as a JSON object or an error message if input is invalid.
+Endpoint:POST /cart/add
+
+Function: clear_cart()
+Purpose:Removes all items from the shopping cart.
+Inputs:None.
+Outputs:Returns a confirmation message indicating the cart was cleared.
+Endpoint:POST /cart/clear
+
+Steps to Run cart_service.py Functions: Open a terminal or command prompt. -> Navigate to the project directory.-> Run the service using: python cart_service.py
+Use a browser, Postman, or curl to access the endpoints.
+To view the cart: GET http://localhost:5003/cart
+To add an item: POST http://localhost:5003/cart/add
+Body example: {"item":"apple","quantity":2}
+To clear the cart: POST http://localhost:5003/cart/clear
+Review the JSON responses returned by the service.
+**************************************************************************************************************
+inventory_service.py
+This file implements a Flask microservice that manages inventory stock levels for products.
+
+Function: home()
+Purpose: Verifies that the inventory service is running.
+Inputs: None.
+Outputs: Returns a JSON message indicating the service is active.
+Endpoint: GET /
+
+Function: put_inventory(item)
+Purpose: Updates the stock quantity for a specific inventory item.
+Inputs: item (string): item name from URL path AND JSON body with: quantity (integer)
+Outputs: Returns a confirmation message that the stock was updated or an error message if input is invalid.
+Endpoint: PUT /inventory/<item>
+
+Function: get_inventory(item)
+Purpose: Retrieves the current stock quantity for a specific inventory item.
+Inputs:item (string): item name from URL path
+Outputs: Returns a JSON object containing the item name and stock quantity.
+Endpoint: GET /inventory/<item>
+
+Steps to Run inventory_service.py Functions:
+Open a terminal or command prompt. -> Navigate to the project directory. -> Run the service using: python inventory_service.py
+
+Use a browser, Postman, or curl to access the endpoints.
+
+To check service status:
+GET http://localhost:5001/
+
+To update inventory stock:
+PUT http://localhost:5001/inventory/apple
+
+Body example: {"quantity":10}
+
+To retrieve inventory stock:
+GET http://localhost:5001/inventory/apple
+
+Review the JSON responses returned by the service.
+**************************************************************************************************************
+Monolithic Retail System.py
+This file implements a monolithic retail system that integrates shopping cart management, inventory tracking, and payment processing using multiple design patterns.
+
+Function: Cart.init()
+Purpose: Creates a new shopping cart and initializes an empty list to store cart items.
+Inputs: None.
+Outputs: Initializes an empty cart object.
+
+Function: Cart.add_item(item, quantity)
+Purpose: Adds an item and its quantity to the shopping cart.
+Inputs:item (string): name of the product AND quantity (integer): quantity of the product
+Outputs: Prints a confirmation message that the item was added.
+
+Function: CartFactory.create_cart()
+Purpose: Creates and returns a new Cart object using the factory pattern.
+Inputs: None.
+Outputs: Returns a new Cart instance.
+
+Function: InventoryObserver.notify(item, quantity)
+Purpose: Sends a notification when inventory stock changes.
+Inputs:item (string): product name AND quantity (integer): current stock quantity
+Outputs: Prints a stock notification message.
+
+Function: Inventory.init()
+Purpose: Initializes inventory stock storage and observer list.
+Inputs: None.
+Outputs: Creates empty stock dictionary and observer list.
+
+Function: Inventory.add_observer(observer)
+Purpose: Registers an observer to receive inventory updates.
+Inputs:observer (object): observer instance
+Outputs: Adds observer to the observer list.
+
+Function: Inventory.add_item(item, quantity)
+Purpose: Adds stock quantity for an item in inventory.
+Inputs:item (string): product name AND quantity (integer): quantity to add
+Outputs: Updates stock and triggers observer notifications.
+
+Function: Inventory.notify_observers(item)
+Purpose: Notifies all observers of an inventory update.
+Inputs:item (string): product name
+Outputs: Sends notifications to all observers.
+
+Function: PaymentStrategy.pay(amount)
+Purpose: Defines the required payment interface for all payment strategies.
+Inputs:amount (float): payment amount
+Outputs: Raises NotImplementedError.
+
+Function: CreditCardPayment.pay(amount)
+Purpose: Processes payment using a credit card strategy.
+Inputs:amount (float): payment amount
+Outputs: Prints a credit card payment confirmation.
+
+Function: PayPalPayment.pay(amount)
+Purpose: Processes payment using PayPal strategy.
+Inputs:amount (float): payment amount
+Outputs: Prints a PayPal payment confirmation.
+
+Function: PaymentProcessor.init(strategy)
+Purpose: Creates a payment processor with a selected payment strategy.
+Inputs:strategy (PaymentStrategy): selected payment method
+Outputs: Stores payment strategy.
+
+Function: PaymentProcessor.process_payment(amount)
+Purpose: Processes a payment using the selected strategy.
+Inputs:amount (float): payment amount
+Outputs: Executes payment strategy.
+
+Function: RetailSystem.init()
+Purpose: Initializes the retail system by creating cart, inventory, and payment processor components.
+Inputs: None.
+Outputs: Builds integrated retail system.
+
+Function: RetailSystem.add_item_to_inventory(item, quantity)
+Purpose: Adds stock to inventory.
+Inputs:item (string): product name AND quantity (integer): quantity to add
+Outputs: Updates inventory stock.
+
+Function: RetailSystem.add_item_to_cart(item, quantity)
+Purpose: Adds items to the cart if sufficient stock exists.
+Inputs: item (string): product name AND quantity (integer): quantity to add
+Outputs: Adds to cart or prints insufficient stock message.
+
+Function: RetailSystem.checkout(amount)
+Purpose: Processes checkout payment.
+Inputs:amount (float): total purchase amount
+Outputs: Processes payment.
+
+Steps to Run Monolithic Retail System.py Functions:
+Open a terminal or command prompt. -> Navigate to the project directory. -> Run the file using: python "Monolithic Retail System.py"
+
+The system will automatically:
+Add inventory items, add items to the cart, and perform checkout as defined in the test section of the file.
+
+Review the printed output in the terminal.
+**************************************************************************************************************
+orchestrator_service.py
+This file implements a Flask orchestration service that coordinates inventory, cart, and payment services during checkout.
+
+Function: checkout()
+Purpose: Coordinates the checkout process by validating order data, checking inventory availability, updating inventory, adding items to the cart, and processing payment.
+Inputs: JSON body with:
+item (string): product name
+quantity (integer): quantity requested
+method (string): payment method
+amount (float): payment amount
+Outputs: Returns the payment service response or an error message if validation or inventory fails.
+Endpoint: POST /checkout
+
+Steps to Run orchestrator_service.py Functions:
+Open a terminal or command prompt. -> Navigate to the project directory. -> Run the service using: python orchestrator_service.py
+
+Use a browser, Postman, or curl to access the endpoint.
+
+To perform checkout:
+POST http://localhost:5000/checkout
+
+Body example:
+{"item":"Laptop","quantity":2,"method":"credit","amount":1500}
+
+The service will:
+Check inventory availability, update inventory stock, add the item to the cart service, and send the payment request to the payment service.
+
+Review the JSON response returned by the service.
+**************************************************************************************************************
+payment_service.py
+This file implements a Flask microservice that processes payment requests using different payment methods.
+
+Function: pay()
+Purpose: Processes a payment request by validating the payment amount and payment method, then returning a confirmation message based on the selected method.
+Inputs: JSON body with:
+method (string): payment method
+amount (float): payment amount
+Outputs: Returns a confirmation message for the selected payment method or an error message if input is invalid.
+Endpoint: POST /pay
+
+Steps to Run payment_service.py Functions:
+Open a terminal or command prompt. -> Navigate to the project directory. -> Run the service using: python payment_service.py
+
+Use a browser, Postman, or curl to access the endpoint.
+
+To process a payment:
+POST http://localhost:5002/pay
+
+Body example:
+{"method":"credit_card","amount":1500}
+
+Supported payment methods:
+credit_card
+paypal
+
+Review the JSON response returned by the service.

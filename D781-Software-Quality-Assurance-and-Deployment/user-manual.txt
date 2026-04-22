@@ -1,0 +1,48 @@
+User Manual: CI/CD Pipeline Execution for D781
+
+A. Overview
+    This user manual describes how to execute the CI/CD process implemented in GitLab for the D781 Software Quality Assurance and Deployment project. 
+    The pipeline automates the execution of provided unit tests using a YAML configuration file and reports test results through GitLab CI/CD.
+
+B. Test Plan Purpose
+    The purpose of the test plan is to automatically validate the correctness and reliability of the provided application code whenever changes are committed to the repository. 
+    The CI/CD pipeline ensures consistent test execution in a controlled environment.
+
+What the Unit Tests Assess
+Django unit tests -> verify application logic within the app1 Django application.
+    These tests assess:
+    - Correct behavior of application components
+    - Proper handling of inputs and expected outputs
+    - Regression prevention when code changes are introduced
+Selenium tests (UI/integration tests) assess basic functionality of the registration and login workflows by simulating user interactions in a browser environment.
+
+Test Plan Execution Instructions Within the YAML File
+>>The CI/CD process is defined in the .gitlab-ci.yml file located at the root of the repository.<<
+
+YAML Configuration Overview:The pipeline uses a single stage "test"
+    Two jobs are defined:django_tests and selenium_tests
+Execution Flow: GitLab automatically triggers the pipeline when code is pushed to the repository --> Each job runs inside a Docker container using the python:3.11 image --> YAML file includes a command that outputs my student ID to the job log to meet assignment requirements
+    (Example configuration elements): Dependency installation using pip --> Execution of tests using python manage.py test and pytest --> Conditional pipeline behavior using allow_failure: true for Selenium tests
+
+C.   ***Steps Required to Achieve a Working CI/CD Pipeline***
+GitLab Environment --> project repo --> Create/edit the .gitlab-ci.yml file in the repository root --> Define pipeline stages and jobs in the YAML file (NO TABS ONLY SPACES ALLOWED) --->
+Configure each job with the following: A Docker image AND Dependency installation commands AND Test execution commands. --> Commit the YAML file to the repo --> commit --> Navigate to CI/CD → Pipelines to verify pipeline execution and job findings
+
+D. Steps for Adding Only the Unit Tests to a Pipeline
+Define a test stage in the YAML file --> Create a job (e.g., django_tests) under the test stage --> Specify a Python Docker image --> Install required dependencies (Django) --> Execute the unit tests using: 'python manage.py test app1 -v 2' --> Commit and push
+
+E.Test Results From Each Individual Unit Test
+please see screenshot. 
+django_tests --> SID --> execution of all Django unit tests --> passing test summary
+selenium_tests --> SID --> Selenium test execution output --> test failures due to browser or environment constraints (FAIL OK)
+
+F.CI/CD Workflow: Failed vs. Successful Unit Test Results
+    Successful Unit Test Workflow: pipeline executes the django_tests job --> units pass --> job returns SUCCESS --> pipeline continues and completes
+    Failed Unit Test Workflow: pipeline executes the django_tests job --> units fail --> job exit --> pipline marked FAIL --> Subsequent jobs (if any) are halted
+    The selenium tests in this workflow: Failures are allowed using allow_failure: true. pipeline continues even if Selenium tests fail --> pipeline is marked with a warning, not FAIL
+(strict quality gates for unit tests while allowing flexibility for non-critical integration tests based on requirements)
+
+
+
+
+
